@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="SKYLINE REFLEX — Booth-ready esports flick-shot & reaction mini-game built for Cloud9 x JetBrains Sky's The Limit 2026. Offline-first with dual-monitor live leaderboard.">
+  <meta name="theme-color" content="#070b16">
+  <title>SKYLINE REFLEX · Booth Aim &amp; Reaction Trainer</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">SR</div>
+        <div>
+          <h1>SKYLINE REFLEX</h1>
+          <small>BOOTH EDITION · 45S FLICK &amp; REACTION DRILL</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="tv-open-btn" type="button">📺 TV Leaderboard</button>
+        <button class="btn" id="mute-btn" type="button" aria-pressed="false">🔊 Audio</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage-wrap">
+        <div class="hud">
+          <div class="hud-box">
+            <div class="hud-label">SCORE</div>
+            <div class="hud-val cyan" id="hud-score">0</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">COMBO</div>
+            <div class="hud-val lime" id="hud-combo">0x</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">ACCURACY</div>
+            <div class="hud-val" id="hud-acc">100%</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">TIME LEFT</div>
+            <div class="hud-val gold" id="hud-time">45.0</div>
+          </div>
+        </div>
+
+        <div class="timer-track"><div class="timer-bar" id="hud-timer-bar"></div></div>
+
+        <div class="arena-box">
+          <canvas id="arena" aria-label="SKYLINE REFLEX game arena"></canvas>
+
+          <div class="overlay" id="overlay-start">
+            <h2>READY TO FLICK?</h2>
+            <p>45-second esports booth drill. Zero tutorial — mouse or touch only. Beat the high score on the live offline leaderboard.</p>
+            <div class="legend">
+              <span class="pill"><i class="dot core"></i>CYAN +100 (FAST = +50)</span>
+              <span class="pill"><i class="dot gold"></i>GOLD 2X +200</span>
+              <span class="pill"><i class="dot decoy"></i>RED DECOY -75</span>
+            </div>
+            <button class="btn btn-primary" id="start-btn" type="button">START ROUND (SPACE)</button>
+          </div>
+
+          <div class="overlay" id="overlay-result" hidden>
+            <div class="res-head">
+              <div class="res-rank" id="res-rank">A</div>
+              <div class="res-score-wrap">
+                <small>FINAL SCORE</small>
+                <div class="res-score" id="res-score">0</div>
+              </div>
+            </div>
+            <div class="res-stats">
+              <div class="res-stat"><small>ACCURACY</small><strong id="res-acc">0%</strong></div>
+              <div class="res-stat"><small>AVG REACT</small><strong id="res-avg">—</strong></div>
+              <div class="res-stat"><small>BEST FLICK</small><strong id="res-best">—</strong></div>
+              <div class="res-stat"><small>MAX COMBO</small><strong id="res-combo">0x</strong></div>
+              <div class="res-stat"><small>DECOYS</small><strong id="res-decoys">0</strong></div>
+            </div>
+            <form class="save-form" id="save-form">
+              <input id="player-tag" type="text" maxlength="5" placeholder="TAG" aria-label="Player initials">
+              <button class="btn btn-primary" id="save-score-btn" type="submit">SAVE SCORE</button>
+              <button class="btn" id="play-again-btn" type="button">PLAY AGAIN</button>
+            </form>
+            <div class="save-status" id="save-status"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <h3>LIVE BOOTH TOP 6</h3>
+        <div class="mini-board" id="mini-board"></div>
+        <div class="booth-note">
+          <strong>Offline-ready booth mode:</strong> scores persist in <code>localStorage</code> with zero Wi-Fi and sync live to <code>?mode=leaderboard</code> on a second screen via <code>BroadcastChannel</code>.
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <section class="tv-view" aria-label="Spectator leaderboard">
+    <div class="tv-head">
+      <div>
+        <h1>SKYLINE REFLEX · LIVE LEADERBOARD</h1>
+        <p id="tv-count">0 RUNS TODAY</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="tv-export" type="button">Export JSON</button>
+        <button class="btn" id="tv-reset" type="button">Reset Day</button>
+      </div>
+    </div>
+    <div class="tv-list" id="tv-list"></div>
+  </section>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
